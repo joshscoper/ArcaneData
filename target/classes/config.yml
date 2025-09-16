@@ -1,0 +1,40 @@
+# ArcaneData – configuration
+# --------------------------
+# This plugin is designed as a data backbone for other systems.
+# All values here control persistence and performance tuning.
+# Adjust carefully; most defaults are safe for single-server setups.
+
+# Autosave settings
+autosave:
+  # Interval (in minutes) between automatic flushes of in-memory profiles to disk.
+  # Longer intervals = fewer disk writes but more risk of data loss on crash.
+  interval-minutes: 5
+
+  # If true, autosave will log each save cycle with number of players flushed.
+  log-cycles: true
+
+# Cache settings
+cache:
+  # How long to keep inactive player profiles in memory (in minutes).
+  # After this period of inactivity, profiles may be unloaded from memory
+  # to reduce heap usage. They will be reloaded from disk if needed again.
+  unload-after-minutes: 30
+
+  # Whether to preload all known player files on startup.
+  # This is heavier on memory, but ensures instant access for all players.
+  preload-all: false
+
+# Backup settings
+backup:
+  # If true, ArcaneData will keep a .bak copy of each player file
+  # when saving, before overwriting with new data.
+  enable: true
+
+  # Maximum number of rotating backups per player to keep.
+  # Set to 0 to disable rotation.
+  rotate-count: 3
+
+# Debug settings
+debug:
+  # If true, ArcaneData will print verbose logs of loads/saves and schema migrations.
+  verbose-logging: false

@@ -1,0 +1,16 @@
+name: ArcaneData
+version: '1.0'
+main: com.aleandarcana.survival.ArcaneData
+api-version: '1.21'
+prefix: Data
+load: STARTUP
+authors: [ Josh ]
+description: The data backbone for AA Survival
+commands:
+  arcanedata:
+    description: ArcaneData admin/debug
+    usage: /arcanedata
+    permission: arcanedata.admin
+permissions:
+  arcanedata.admin:
+    default: op
